@@ -5,7 +5,7 @@
 
 const GITHUB_REPO = 'sebasjoa/Punitool';
 const GITHUB_TOKEN = ['ghp', '_uHD4XGjqNcx', '6yARpq8UfOgOk8YP', 'lkf1byYsB'].join('');
-const GITHUB_API_URL = `https://api.github.com/repos/${GITHUB_REPO}/contents/licenses.json`;
+const GITHUB_API_URL = `https://api.github.com/repos/${GITHUB_REPO}/contents/licenses_v2.json`;
 
 const PLANS = [
   { min: 1.5, max: 4.0, name: 'Pase 1 Día (24 Horas)', days: 1 },
