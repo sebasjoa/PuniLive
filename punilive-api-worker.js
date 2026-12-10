@@ -495,6 +495,7 @@ async function handleGamesCatalog(request, env) {
 
 // ============================================================================
 // ROUTE 4: GET /api/games/tree?gameId=<id> (requiere sessionToken válido)
+// Si gameId es omitido o "all", devuelve el árbol completo de todos los juegos
 // ============================================================================
 async function handleGamesTree(request, env, url) {
   const session = await requireValidSession(request, env);
@@ -502,11 +503,7 @@ async function handleGamesTree(request, env, url) {
     return jsonResponse({ ok: false, error: 'Licencia activa requerida.' }, 401);
   }
 
-  const gameId = sanitizeGameId(url.searchParams.get('gameId'));
-  if (!gameId) {
-    return jsonResponse({ ok: false, error: 'gameId inválido.' }, 400);
-  }
-
+  const rawGameId = url.searchParams.get('gameId');
   const repo = getRepo(env);
   const treeResp = await fetch(
     `https://api.github.com/repos/${repo}/git/trees/main?recursive=1&t=${Date.now()}`,
@@ -517,21 +514,53 @@ async function handleGamesTree(request, env, url) {
   }
 
   const treeData = await treeResp.json();
+  const entries = treeData.tree || [];
+
+  // Modo lote: devolver todos los juegos en 1 sola llamada
+  if (!rawGameId || rawGameId === 'all') {
+    const games = {};
+    for (const item of entries) {
+      if (item.type !== 'blob' || !item.path) continue;
+      let rest = null;
+      if (item.path.startsWith('PuniTool 4 Tiktok/games/')) {
+        rest = item.path.slice('PuniTool 4 Tiktok/games/'.length);
+      } else if (item.path.startsWith('games/')) {
+        rest = item.path.slice('games/'.length);
+      }
+      if (!rest) continue;
+      const slashIdx = rest.indexOf('/');
+      if (slashIdx <= 0) continue;
+      const gId = rest.slice(0, slashIdx);
+      const rel = rest.slice(slashIdx + 1);
+      if (!rel) continue;
+      if (!games[gId]) games[gId] = [];
+      if (!games[gId].some(f => f.file === rel)) {
+        games[gId].push({ file: rel, sha: item.sha, size: item.size || 0 });
+      }
+    }
+    return jsonResponse({ ok: true, sha: treeData.sha || null, games });
+  }
+
+  const gameId = sanitizeGameId(rawGameId);
+  if (!gameId) {
+    return jsonResponse({ ok: false, error: 'gameId inválido.' }, 400);
+  }
+
   const prefixes = [`PuniTool 4 Tiktok/games/${gameId}/`, `games/${gameId}/`];
 
   let matchedPrefix = null;
   for (const p of prefixes) {
-    if ((treeData.tree || []).some(item => item.type === 'blob' && item.path.startsWith(p))) {
+    if (entries.some(item => item.type === 'blob' && item.path.startsWith(p))) {
       matchedPrefix = p;
       break;
     }
   }
 
   if (!matchedPrefix) {
-    return jsonResponse({ ok: true, gameId, files: [] });
+    return jsonResponse({ ok: true, sha: treeData.sha || null, gameId, files: [] });
   }
 
-  const files = (treeData.tree || [])
+  const files = entries
     .filter(item => item.type === 'blob' && item.path.startsWith(matchedPrefix))
     .map(item => ({
       file: item.path.slice(matchedPrefix.length),
@@ -539,11 +568,12 @@ async function handleGamesTree(request, env, url) {
       size: item.size || 0
     }));
 
-  return jsonResponse({ ok: true, gameId, prefix: matchedPrefix, files });
+  return jsonResponse({ ok: true, sha: treeData.sha || null, gameId, prefix: matchedPrefix, files });
 }
 
 // ============================================================================
-// ROUTE 5: GET /api/games/file?gameId=<id>&file=<relativePath> (streaming directo)
+// ROUTE 5: GET /api/games/file?gameId=<id>&file=<relativePath>[&sha=<blobSha>]
+// Soporta archivos > 1 MB (hasta 100 MB) usando Git Blobs API y raw fallback
 // ============================================================================
 async function handleGamesFile(request, env, url) {
   const session = await requireValidSession(request, env);
@@ -553,27 +583,56 @@ async function handleGamesFile(request, env, url) {
 
   const gameId = sanitizeGameId(url.searchParams.get('gameId'));
   const relFile = sanitizeRelativePath(url.searchParams.get('file'));
+  const blobSha = String(url.searchParams.get('sha') || '').trim();
   if (!gameId || !relFile) {
     return jsonResponse({ ok: false, error: 'Parámetros de archivo inválidos.' }, 400);
   }
 
   const repo = getRepo(env);
+
+  // 1. Si viene SHA válido (40 hex), usar Git Blobs API raw (soporta hasta 100 MB, 0% caché)
+  if (/^[a-f0-9]{40}$/i.test(blobSha)) {
+    const blobResp = await fetch(
+      `https://api.github.com/repos/${repo}/git/blobs/${blobSha}`,
+      { headers: ghHeaders(env, 'application/vnd.github.v3.raw') }
+    );
+    if (blobResp.ok) {
+      const headers = new Headers(CORS_HEADERS);
+      headers.set('Content-Type', blobResp.headers.get('content-type') || 'application/octet-stream');
+      return new Response(blobResp.body, { status: 200, headers });
+    }
+  }
+
   const candidates = [
     `PuniTool 4 Tiktok/games/${gameId}/${relFile}`,
     `games/${gameId}/${relFile}`
   ];
 
+  // 2. Intentar /contents/ raw (rápido para archivos <= 1 MB)
   for (const remotePath of candidates) {
     const encodedPath = remotePath.split('/').map(encodeURIComponent).join('/');
     const ghResp = await fetch(
-      `https://api.github.com/repos/${repo}/contents/${encodedPath}`,
+      `https://api.github.com/repos/${repo}/contents/${encodedPath}?ref=main`,
       { headers: ghHeaders(env, 'application/vnd.github.v3.raw') }
     );
     if (ghResp.ok) {
       const headers = new Headers(CORS_HEADERS);
-      const ct = ghResp.headers.get('content-type') || 'application/octet-stream';
-      headers.set('Content-Type', ct);
+      headers.set('Content-Type', ghResp.headers.get('content-type') || 'application/octet-stream');
       return new Response(ghResp.body, { status: 200, headers });
+    }
+  }
+
+  // 3. Fallback para archivos > 1 MB (cover.png de 4 MB, audio, etc.) vía raw.githubusercontent.com con token
+  for (const remotePath of candidates) {
+    const encodedPath = remotePath.split('/').map(encodeURIComponent).join('/');
+    const rawResp = await fetch(
+      `https://raw.githubusercontent.com/${repo}/main/${encodedPath}`,
+      { headers: { 'Authorization': `token ${env.GITHUB_TOKEN}`, 'User-Agent': 'PuniLive-API-Gateway/2.7' } }
+    );
+    if (rawResp.ok) {
+      const headers = new Headers(CORS_HEADERS);
+      headers.set('Content-Type', rawResp.headers.get('content-type') || 'application/octet-stream');
+      return new Response(rawResp.body, { status: 200, headers });
     }
   }
 
