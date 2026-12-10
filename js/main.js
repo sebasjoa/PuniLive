@@ -5,8 +5,8 @@
  */
 
 const PUNITOOLS_CONFIG = {
-  // Enlace oficial de descarga directa para PuniLive v2.7.0
-  executableDownloadUrl: "https://github.com/sebasjoa/PuniLive/releases/download/v2.7.0/PuniLive.exe",
+  // Enlace oficial de descarga directa para PuniLive v2.7.1
+  executableDownloadUrl: "https://github.com/sebasjoa/PuniLive/releases/download/v2.7.1/PuniLive.exe",
 
   // Servidor oficial de Discord
   discordUrl: "https://discord.gg/WTdwjTfB2F",
@@ -165,7 +165,7 @@ window.openGameModal = function (gameKey) {
     </p>
     <div style="margin-top:20px; display:flex; gap:12px; flex-wrap:wrap;">
       <a href="${PUNITOOLS_CONFIG.executableDownloadUrl}" download class="btn-primary js-download-exe" style="flex:1;">
-        Descargar PuniLive v2.7.0 (.exe)
+        Descargar PuniLive v2.7.1 (.exe)
       </a>
       <button type="button" class="btn-secondary" onclick="closeModal('gameModal')">
         Cerrar
