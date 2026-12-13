@@ -579,172 +579,486 @@ img {
 }
 
 /* ==========================================================================
-   3. CATÁLOGO DE JUEGOS Y EN DESARROLLO (CON MINIATURAS NUEVAS)
+   3. CARRUSEL DE JUEGOS ESTILO STEAM (VIDEOS YOUTUBE INLINE)
    ========================================================================== */
-.games-section {
-  padding: 80px 0;
-  width: 100%;
-}
-
-.games-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 26px;
-  width: 100%;
-}
-
-.game-card {
-  background: var(--bg-card);
-  border: 1px solid var(--border-subtle);
-  border-radius: 12px;
-  overflow: hidden;
-  display: flex;
-  flex-direction: column;
-  transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
-  width: 100%;
-}
-
-.game-card:hover {
-  transform: translateY(-4px);
-  border-color: var(--border-glow);
-  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.45);
-}
-
-.game-cover-wrap {
-  position: relative;
-  aspect-ratio: 16 / 9;
-  overflow: hidden;
-  background: #0d101a;
-  width: 100%;
-}
-
-.game-cover-wrap img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  transition: transform 0.35s ease;
-}
-
-.game-card:hover .game-cover-wrap img {
-  transform: scale(1.05);
-}
-
-.game-version-badge {
-  position: absolute;
-  top: 10px;
-  left: 10px;
-  background: rgba(9, 12, 19, 0.88);
-  backdrop-filter: blur(4px);
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  color: #ffffff;
-  font-size: 10.5px;
-  font-weight: 700;
-  padding: 3px 8px;
-  border-radius: 4px;
-}
-
-.game-status-badge {
-  position: absolute;
-  top: 10px;
-  right: 10px;
-  background: rgba(30, 215, 96, 0.15);
-  border: 1px solid rgba(30, 215, 96, 0.4);
-  color: #3edb7a;
-  font-size: 10.5px;
-  font-weight: 700;
-  padding: 3px 8px;
-  border-radius: 20px;
-}
-
-.game-card-body {
-  padding: 20px;
-  flex: 1;
-  display: flex;
-  flex-direction: column;
-}
-
-.game-title {
-  font-family: var(--font-title);
-  font-size: 19px;
-  font-weight: 700;
-  color: #ffffff;
-  margin-bottom: 8px;
-  word-break: break-word;
-}
-
-.game-desc {
-  font-size: 13px;
-  color: var(--text-secondary);
-  line-height: 1.6;
-  margin-bottom: 14px;
-  flex: 1;
-}
-
-.game-tags {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
-  margin-bottom: 16px;
-}
-
-.game-tag-pill {
-  font-size: 10.5px;
-  padding: 2px 7px;
-  background: rgba(255, 255, 255, 0.05);
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  border-radius: 4px;
-  color: #c4cae0;
-}
-
-.btn-game-powers {
-  width: 100%;
-  padding: 10px;
-  background: rgba(255, 31, 61, 0.08);
-  border: 1px solid rgba(255, 31, 61, 0.25);
-  color: #ffffff;
-  border-radius: 6px;
-  font-size: 12.5px;
+.nav-tab-tutoriales {
+  background: rgba(255, 31, 61, 0.12);
+  border: 1px solid rgba(255, 31, 61, 0.32);
+  color: #ffffff !important;
+  padding: 6px 14px;
+  border-radius: 999px;
   font-weight: 600;
-  cursor: pointer;
   transition: all 0.2s ease;
 }
 
-.btn-game-powers:hover {
+.nav-tab-tutoriales:hover,
+.nav-tab-tutoriales.active {
   background: var(--gradient-brand);
   border-color: transparent;
+  box-shadow: 0 0 18px rgba(255, 31, 61, 0.35);
 }
 
-/* Banner de Juegos en Desarrollo */
-.games-upcoming-banner {
-  margin-top: 36px;
-  background: linear-gradient(135deg, rgba(255, 31, 61, 0.12) 0%, rgba(255, 87, 34, 0.08) 100%);
-  border: 1px solid rgba(255, 31, 61, 0.3);
+.steam-carousel-section {
+  padding: 64px 0 72px;
+  background: radial-gradient(ellipse at 50% 0%, rgba(255, 31, 61, 0.08) 0%, var(--bg-surface) 55%, var(--bg-base) 100%);
+  border-top: 1px solid var(--border-subtle);
+  border-bottom: 1px solid var(--border-subtle);
+  width: 100%;
+  overflow: hidden;
+}
+
+.steam-header-bar {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 24px;
+  flex-wrap: wrap;
+}
+
+.steam-header-sub {
+  font-size: 14px;
+  color: var(--text-secondary);
+  margin-top: 4px;
+}
+
+.steam-stage-outer {
+  position: relative;
+  width: 100%;
+  max-width: 1540px;
+  margin: 0 auto;
+  padding: 0 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+}
+
+/* Peeks laterales inspirados en Steam */
+.steam-peek {
+  position: relative;
+  flex: 0 0 175px;
+  height: 360px;
+  border-radius: 10px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  background: #0a0d16;
+  cursor: pointer;
+  padding: 0;
+  transition: transform 0.25s ease, opacity 0.25s ease, border-color 0.25s ease;
+  opacity: 0.42;
+}
+
+.steam-peek:hover {
+  opacity: 0.72;
+  border-color: rgba(255, 87, 34, 0.45);
+  transform: scale(1.02);
+}
+
+.steam-peek img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: saturate(0.75) brightness(0.65);
+}
+
+.steam-peek-prev .steam-peek-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, rgba(8, 10, 15, 0.95) 0%, rgba(8, 10, 15, 0.15) 100%);
+}
+
+.steam-peek-next .steam-peek-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(270deg, rgba(8, 10, 15, 0.95) 0%, rgba(8, 10, 15, 0.15) 100%);
+}
+
+/* Flechas laterales estilo Steam */
+.steam-arrow {
+  flex-shrink: 0;
+  width: 46px;
+  height: 108px;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: linear-gradient(180deg, rgba(20, 27, 46, 0.92) 0%, rgba(11, 15, 26, 0.92) 100%);
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  z-index: 5;
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.5);
+}
+
+.steam-arrow svg {
+  width: 28px;
+  height: 28px;
+}
+
+.steam-arrow:hover {
+  background: var(--gradient-brand);
+  border-color: transparent;
+  transform: scale(1.05);
+  box-shadow: 0 0 24px rgba(255, 31, 61, 0.45);
+}
+
+/* Tarjeta Principal Central Estilo Steam */
+.steam-main-card {
+  flex: 1;
+  max-width: 1040px;
+  width: 100%;
+  display: grid;
+  grid-template-columns: 1.72fr 1fr;
+  background: #0d1322;
+  border: 1px solid rgba(255, 255, 255, 0.1);
   border-radius: 12px;
-  padding: 24px 30px;
+  overflow: hidden;
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.65), 0 0 40px rgba(255, 31, 61, 0.08);
+  transition: opacity 0.22s ease;
+}
+
+.steam-video-col {
+  background: #000000;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 360px;
+}
+
+.steam-video-stage {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  height: 100%;
+  background: #000000;
+  overflow: hidden;
+}
+
+.steam-video-stage iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  display: block;
+}
+
+.steam-video-facade {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border: none;
+  padding: 0;
+  background: #000000;
+  cursor: pointer;
+  display: block;
+  overflow: hidden;
+  text-align: left;
+}
+
+.steam-video-facade img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.45s ease, filter 0.3s ease;
+}
+
+.steam-video-facade:hover img {
+  transform: scale(1.03);
+  filter: brightness(0.86);
+}
+
+.steam-video-vignette {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(8, 10, 15, 0.12) 0%, rgba(8, 10, 15, 0.15) 55%, rgba(8, 10, 15, 0.78) 100%);
+  pointer-events: none;
+}
+
+.steam-play-btn {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 78px;
+  height: 54px;
+  border-radius: 14px;
+  background: rgba(255, 31, 61, 0.92);
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 12px 34px rgba(255, 31, 61, 0.55);
+  transition: transform 0.22s ease, background 0.22s ease, box-shadow 0.22s ease;
+}
+
+.steam-play-btn svg {
+  width: 30px;
+  height: 30px;
+  margin-left: 3px;
+}
+
+.steam-video-facade:hover .steam-play-btn {
+  transform: translate(-50%, -50%) scale(1.1);
+  background: #ff1f3d;
+  box-shadow: 0 16px 42px rgba(255, 31, 61, 0.75);
+}
+
+.steam-play-caption {
+  position: absolute;
+  left: 18px;
+  bottom: 14px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: rgba(9, 12, 20, 0.84);
+  backdrop-filter: blur(6px);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  color: #ffffff;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+/* Panel Derecho Estilo Steam */
+.steam-info-col {
+  background: linear-gradient(180deg, #141d33 0%, #0d1322 100%);
+  border-left: 1px solid rgba(255, 255, 255, 0.06);
+  padding: 22px 22px 18px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.steam-game-title {
+  font-family: var(--font-title);
+  font-size: 22px;
+  font-weight: 700;
+  color: #ffffff;
+  line-height: 1.2;
+  margin-bottom: 10px;
+}
+
+.steam-game-desc {
+  font-size: 13px;
+  color: #b4bdd6;
+  line-height: 1.58;
+  margin: 0;
+}
+
+.steam-mini-section {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.steam-mini-label {
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--text-dim);
+}
+
+.steam-mini-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 8px;
+}
+
+.steam-mini-thumb {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  border-radius: 6px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: #090c14;
+  padding: 0;
+  cursor: pointer;
+  transition: transform 0.18s ease, border-color 0.18s ease;
+}
+
+.steam-mini-thumb:hover {
+  transform: translateY(-2px);
+  border-color: var(--accent-orange);
+}
+
+.steam-mini-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  filter: brightness(0.84);
+  transition: filter 0.2s ease, transform 0.25s ease;
+}
+
+.steam-mini-thumb:hover img {
+  filter: brightness(1);
+  transform: scale(1.05);
+}
+
+.steam-mini-thumb-title {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 14px 6px 4px;
+  background: linear-gradient(180deg, transparent 0%, rgba(5, 8, 15, 0.92) 100%);
+  color: #ffffff;
+  font-size: 10px;
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  text-align: left;
+}
+
+.steam-info-footer {
   display: flex;
   align-items: center;
   justify-content: space-between;
+  gap: 10px;
+  padding-top: 12px;
+  border-top: 1px solid rgba(255, 255, 255, 0.07);
+}
+
+.steam-inline-hint {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 11.5px;
+  color: #c5cde2;
+}
+
+.steam-live-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--accent-red);
+  box-shadow: 0 0 10px var(--accent-red);
+}
+
+
+/* Dots de Paginación Estilo Steam */
+.steam-dots {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 20px;
   flex-wrap: wrap;
-  gap: 20px;
-  width: 100%;
 }
 
-.games-upcoming-text {
-  flex: 1;
-  min-width: 260px;
+.steam-dot {
+  width: 14px;
+  height: 8px;
+  border-radius: 4px;
+  border: none;
+  background: rgba(255, 255, 255, 0.2);
+  cursor: pointer;
+  padding: 0;
+  transition: all 0.22s ease;
 }
 
-.games-upcoming-text h4 {
+.steam-dot:hover {
+  background: rgba(255, 255, 255, 0.45);
+}
+
+.steam-dot.active {
+  width: 30px;
+  background: var(--gradient-brand);
+  box-shadow: 0 0 12px rgba(255, 31, 61, 0.55);
+}
+
+.steam-bottom-note {
+  text-align: center;
+  font-size: 13px;
+  color: var(--text-secondary);
+  margin-top: 16px;
+}
+
+/* ==========================================================================
+   PÁGINA DE TUTORIALES (TAB DEDICADA)
+   ========================================================================== */
+.tutorials-hero {
+  padding: 72px 0 88px;
+  min-height: calc(100vh - 150px);
+}
+
+.tutorials-placeholder-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 22px;
+  margin-top: 36px;
+}
+
+.tutorial-slot-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: 14px;
+  padding: 26px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  transition: transform 0.22s ease, border-color 0.22s ease;
+}
+
+.tutorial-slot-card:hover {
+  transform: translateY(-3px);
+  border-color: var(--border-glow);
+}
+
+.tutorial-slot-num {
   font-family: var(--font-title);
-  font-size: 18px;
-  color: #ffffff;
-  margin-bottom: 4px;
+  font-size: 26px;
+  font-weight: 800;
+  background: var(--gradient-brand);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
 }
 
-.games-upcoming-text p {
+.tutorial-slot-card h3 {
+  font-family: var(--font-title);
+  font-size: 19px;
+  color: #ffffff;
+}
+
+.tutorial-slot-card p {
   font-size: 13.5px;
   color: var(--text-secondary);
+  line-height: 1.6;
+  flex: 1;
 }
+
+.tutorial-slot-status {
+  display: inline-block;
+  align-self: flex-start;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--accent-orange);
+  background: rgba(255, 87, 34, 0.12);
+  border: 1px solid rgba(255, 87, 34, 0.28);
+  padding: 4px 10px;
+  border-radius: 999px;
+}
+
+.tutorials-cta-bar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  margin-top: 40px;
+  flex-wrap: wrap;
+}
+
 
 /* ==========================================================================
    4. PLANES (1 DÍA: $2.00, 7 DÍAS: $6.99, 30 DÍAS: $17.99)
@@ -1348,6 +1662,41 @@ img {
 /* ==========================================================================
    RESPONSIVE DESIGN (OPTIMIZADO PARA MÓVIL Y TABLET - CERO OVERFLOW)
    ========================================================================== */
+
+@media (max-width: 1260px) {
+  .steam-peek {
+    display: none;
+  }
+
+  .steam-stage-outer {
+    gap: 12px;
+  }
+}
+
+@media (max-width: 980px) {
+  .steam-main-card {
+    grid-template-columns: 1fr;
+  }
+
+  .steam-video-col {
+    min-height: 0;
+  }
+
+  .steam-info-col {
+    border-left: none;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+  }
+
+  .steam-arrow {
+    width: 38px;
+    height: 72px;
+  }
+
+  .tutorials-placeholder-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
 @media (max-width: 980px) {
   .hero-2col,
   .features-2col,
@@ -1467,5 +1816,39 @@ img {
   .brand-logo-img {
     width: 34px;
     height: 34px;
+  }
+
+  .steam-stage-outer {
+    padding: 0 12px;
+    gap: 8px;
+  }
+
+  .steam-arrow {
+    position: absolute;
+    top: 22%;
+    width: 34px;
+    height: 46px;
+    background: rgba(9, 12, 20, 0.82);
+  }
+
+  .steam-arrow-prev {
+    left: 18px;
+  }
+
+  .steam-arrow-next {
+    right: 18px;
+  }
+
+  .steam-play-btn {
+    width: 62px;
+    height: 44px;
+  }
+
+  .steam-info-col {
+    padding: 16px;
+  }
+
+  .steam-game-title {
+    font-size: 19px;
   }
 }

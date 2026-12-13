@@ -26,10 +26,11 @@
 
       <nav class="main-nav" id="mainNav">
         <a href="#inicio" class="nav-link">Inicio</a>
-        <a href="#funciones" class="nav-link">Qué Puedes Hacer</a>
         <a href="#juegos" class="nav-link">Juegos en Vivo</a>
+        <a href="#funciones" class="nav-link">Qué Puedes Hacer</a>
         <a href="#planes" class="nav-link">Planes y Ofertas</a>
         <a href="#faq" class="nav-link">Opiniones &amp; Preguntas</a>
+        <a href="tutoriales.html" class="nav-link nav-tab-tutoriales">Tutoriales</a>
       </nav>
 
       <div class="nav-cta">
@@ -115,6 +116,90 @@
   </section>
 
   <!-- ========================================================================
+       2.5. CARRUSEL DE JUEGOS ESTILO STEAM (VIDEOS YOUTUBE EN VIVO)
+       ======================================================================== -->
+  <section class="steam-carousel-section" id="juegos">
+    <div class="container">
+      <div class="steam-header-bar">
+        <div>
+          <span class="badge-tag">Juegos Interactivos en Vivo</span>
+          <h2 class="section-title" style="margin-bottom:4px;">Qué Juegos Tenemos</h2>
+          <p class="steam-header-sub">
+            Reproduce los videos gameplay directamente aquí para ver cada juego en acción.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <div class="steam-stage-outer">
+      <!-- Peek Izquierdo (Juego Anterior) -->
+      <button type="button" class="steam-peek steam-peek-prev" id="steamPeekPrev" aria-label="Juego anterior">
+        <img src="https://i.ytimg.com/vi/qmn0SXQS3-U/maxresdefault.jpg" alt="Juego anterior" />
+        <div class="steam-peek-overlay"></div>
+      </button>
+
+      <!-- Flecha Izquierda -->
+      <button type="button" class="steam-arrow steam-arrow-prev" id="steamPrevBtn" aria-label="Juego anterior">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="15 18 9 12 15 6"></polyline>
+        </svg>
+      </button>
+
+      <!-- Tarjeta Principal Estilo Steam -->
+      <div class="steam-main-card" id="steamMainCard">
+        <!-- Columna Izquierda: Video de YouTube Reproducible en la Página -->
+        <div class="steam-video-col">
+          <div class="steam-video-stage" id="steamVideoStage"></div>
+        </div>
+
+        <!-- Columna Derecha: Título, Descripción Corta y Miniaturas 2x2 -->
+        <div class="steam-info-col">
+          <div class="steam-info-top">
+            <h3 class="steam-game-title" id="steamGameTitle">PuniCastillos · Guerra de Países</h3>
+            <p class="steam-game-desc" id="steamGameDesc">
+              Defiende tu castillo con regalos de TikTok LIVE y elige tu equipo por chat.
+            </p>
+          </div>
+
+          <div class="steam-mini-section">
+            <div class="steam-mini-label">Más juegos en la lista</div>
+            <div class="steam-mini-grid" id="steamMiniGrid"></div>
+          </div>
+
+          <div class="steam-info-footer">
+            <span class="steam-inline-hint">
+              <span class="steam-live-dot"></span>
+              Reproduce el video aquí mismo
+            </span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Flecha Derecha -->
+      <button type="button" class="steam-arrow steam-arrow-next" id="steamNextBtn" aria-label="Siguiente juego">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="9 18 15 12 9 6"></polyline>
+        </svg>
+      </button>
+
+      <!-- Peek Derecho (Juego Siguiente) -->
+      <button type="button" class="steam-peek steam-peek-next" id="steamPeekNext" aria-label="Siguiente juego">
+        <img src="https://i.ytimg.com/vi/37LXP7TiuVw/maxresdefault.jpg" alt="Siguiente juego" />
+        <div class="steam-peek-overlay"></div>
+      </button>
+    </div>
+
+    <div class="container">
+      <!-- Indicadores / Dots Estilo Steam -->
+      <div class="steam-dots" id="steamDots" role="tablist" aria-label="Selector de juegos"></div>
+
+      <p class="steam-bottom-note">
+        🚀 Todos estos juegos y los nuevos lanzamientos en desarrollo están incluidos con tu pase de PuniLive.
+      </p>
+    </div>
+  </section>
+
+  <!-- ========================================================================
        3. QUÉ PUEDES HACER CON LA HERRAMIENTA: 2 COLUMNAS EN WIDESCREEN
        ======================================================================== -->
   <section class="features-section" id="funciones">
@@ -181,110 +266,6 @@
             <p>Un solo ejecutable (.exe). Busca actualizaciones y novedades con un clic.</p>
           </div>
         </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ========================================================================
-       4. CATÁLOGO DE JUEGOS INTERACTIVOS (CON MINIATURAS ACTUALIZADAS)
-       ======================================================================== -->
-  <section class="games-section" id="juegos">
-    <div class="container">
-      <div class="section-header">
-        <span class="badge-tag">Catálogo Interactivo</span>
-        <h2 class="section-title">Catálogo de Juegos para tu Live</h2>
-        <p class="section-desc">
-          Comienza a jugar hoy mismo con nuestros títulos oficiales y disfruta de todos los nuevos juegos interactivos que estamos desarrollando permanentemente.
-        </p>
-      </div>
-
-      <div class="games-grid">
-        <!-- JUEGO 1: DEMOLICIÓN VS CONSTRUCCIÓN 3D -->
-        <article class="game-card">
-          <div class="game-cover-wrap">
-            <img src="assets/img/game-demolicion.jpg" alt="Demolición vs Construcción 3D" />
-            <span class="game-version-badge">v1.5.3</span>
-            <span class="game-status-badge">● Actualizado</span>
-          </div>
-          <div class="game-card-body">
-            <h3 class="game-title">Demolición vs Construcción 3D</h3>
-            <p class="game-desc">
-              Meta de 500 pisos (ajustable de 100 a 1000). Batalla entre constructores con jetpacks que levantan la torre y demoledores con bolas gigantes, taladros y meteoritos.
-            </p>
-            <div class="game-tags">
-              <span class="game-tag-pill">3D</span>
-              <span class="game-tag-pill">Físicas</span>
-              <span class="game-tag-pill">Torre</span>
-              <span class="game-tag-pill">TikTok Live</span>
-              <span class="game-tag-pill">Demolición</span>
-            </div>
-            <button type="button" class="btn-game-powers" onclick="openGameModal('demolicion')">
-              Ver Poderes Asignables
-            </button>
-          </div>
-        </article>
-
-        <!-- JUEGO 2: PUNIRIDE -->
-        <article class="game-card">
-          <div class="game-cover-wrap">
-            <img src="assets/img/game-puniride.jpg" alt="PuniRide Motocross 2D" />
-            <span class="game-version-badge">v1.0.0</span>
-            <span class="game-status-badge">● Actualizado</span>
-          </div>
-          <div class="game-card-body">
-            <h3 class="game-title">PuniRide</h3>
-            <p class="game-desc">
-              Motocross 2D con cuatro biomas, física de saltos en rampas, nitro explosivo, cohete acumulativo, ave fénix y más de 10 acciones activadas por regalos del chat.
-            </p>
-            <div class="game-tags">
-              <span class="game-tag-pill">2D Racing</span>
-              <span class="game-tag-pill">Física de Saltos</span>
-              <span class="game-tag-pill">Nitro</span>
-              <span class="game-tag-pill">Cohete</span>
-              <span class="game-tag-pill">TikTok Live</span>
-            </div>
-            <button type="button" class="btn-game-powers" onclick="openGameModal('puniride')">
-              Ver Poderes Asignables
-            </button>
-          </div>
-        </article>
-
-        <!-- JUEGO 3: PUNITOOLSLIVE DEFENSA 2D -->
-        <article class="game-card">
-          <div class="game-cover-wrap">
-            <img src="assets/covers/punitool_defensa_2d.svg" alt="PunitoolsLive Defensa 2D" />
-            <span class="game-version-badge">v1.0.0</span>
-            <span class="game-status-badge">● Actualizado</span>
-          </div>
-          <div class="game-card-body">
-            <h3 class="game-title">PunitoolsLive Defensa 2D</h3>
-            <p class="game-desc">
-              Arcade de defensa de base donde tus espectadores invocan guerreros, arqueros, magos de fuego, agujeros negros y dragones para proteger o atacar tu muralla.
-            </p>
-            <div class="game-tags">
-              <span class="game-tag-pill">Arcade</span>
-              <span class="game-tag-pill">Defensa</span>
-              <span class="game-tag-pill">Agujero Negro</span>
-              <span class="game-tag-pill">TikTok Live</span>
-            </div>
-            <button type="button" class="btn-game-powers" onclick="openGameModal('defensa2d')">
-              Ver Poderes Asignables
-            </button>
-          </div>
-        </article>
-      </div>
-
-      <!-- Banner de Nuevos Juegos en Desarrollo -->
-      <div class="games-upcoming-banner">
-        <div class="games-upcoming-text">
-          <h4>🚀 Nuevos Juegos en Desarrollo Permanente</h4>
-          <p>
-            Tu suscripción a PuniLive desbloquea automáticamente todos los juegos actuales y cada nuevo título que desarrollemos e integremos a la suite.
-          </p>
-        </div>
-        <a href="https://discord.gg/WTdwjTfB2F" target="_blank" rel="noopener" class="btn-discord js-discord-link">
-          Sigue las Novedades en Discord
-        </a>
       </div>
     </div>
   </section>
@@ -579,10 +560,11 @@
           <h4>Comunidad y Soporte</h4>
           <div class="footer-links">
             <a href="https://discord.gg/WTdwjTfB2F" target="_blank" rel="noopener" class="js-discord-link">Servidor Oficial de Discord</a>
+            <a href="#juegos">Juegos en Vivo</a>
             <a href="#funciones">Qué Puedes Hacer</a>
-            <a href="#juegos">Catálogo de Juegos</a>
             <a href="#planes">Planes y Ofertas</a>
             <a href="#faq">Preguntas Frecuentes</a>
+            <a href="tutoriales.html">Tutoriales</a>
           </div>
         </div>
       </div>
