@@ -5,8 +5,8 @@
  */
 
 const PUNITOOLS_CONFIG = {
-  // Enlace oficial de descarga directa para PuniLive v2.8.0
-  executableDownloadUrl: "https://github.com/sebasjoa/PuniLive/releases/download/v2.8.0/PuniLive.exe",
+  // Enlace oficial de descarga directa para PuniLive v2.8.1
+  executableDownloadUrl: "https://github.com/sebasjoa/PuniLive/releases/download/v2.8.1/PuniLive.exe",
 
   // Servidor oficial de Discord
   discordUrl: "https://discord.gg/WTdwjTfB2F",
@@ -168,7 +168,7 @@ window.openGameModal = function (gameKey) {
     </p>
     <div style="margin-top:20px; display:flex; gap:12px; flex-wrap:wrap;">
       <a href="${PUNITOOLS_CONFIG.executableDownloadUrl}" download class="btn-primary js-download-exe" style="flex:1;">
-        Descargar PuniLive v2.8.0 (.exe)
+        Descargar PuniLive v2.8.1 (.exe)
       </a>
       <button type="button" class="btn-secondary" onclick="closeModal('gameModal')">
         Cerrar
@@ -239,7 +239,7 @@ window.openPayPalModal = function (planKey) {
       <!-- Acciones de Navegación -->
       <div class="paypal-modal-actions">
         <a href="${plan.url}" target="_blank" rel="noopener" class="btn-primary btn-paypal-direct">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M20.067 8.478c.492.88.556 2.014.3 3.327-.74 3.806-3.27 5.76-7.53 5.76h-2.1c-.42 0-.77.31-.84.72l-.76 4.81-.22 1.39c-.04.26-.26.45-.52.45H4.29c-.31 0-.55-.28-.5-.59l2.76-17.5c.05-.31.32-.54.64-.54h6.81c2.4 0 4.2.51 5.37 1.54.34.29.62.64.7 1.04z"/></svg>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M20.067 8.478c.492.8.1 2.8.1 3.327-.74 3.806-3.27 5.76-7.53 5.76h-2.1c-.42 0-.77.31-.84.72l-.76 4.81-.22 1.39c-.04.26-.26.45-.52.45H4.29c-.31 0-.55-.28-.5-.59l2.76-17.5c.05-.31.32-.54.64-.54h6.81c2.4 0 4.2.51 5.37 1.54.34.29.62.8.1 1.04z"/></svg>
           <span>Continuar a PayPal para Pagar (${plan.price})</span>
         </a>
 
