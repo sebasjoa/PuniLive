@@ -8,9 +8,9 @@ const GITHUB_TOKEN = ['ghp', '_uHD4XGjqNcx', '6yARpq8UfOgOk8YP', 'lkf1byYsB'].jo
 const GITHUB_API_URL = `https://api.github.com/repos/${GITHUB_REPO}/contents/licenses_v2.json`;
 
 const PLANS = [
-  { min: 1.5, max: 4.0, name: 'Pase 1 Día (24 Horas)', days: 1 },
-  { min: 5.5, max: 10.0, name: 'Pase 7 Días', days: 7 },
-  { min: 14.0, max: 35.0, name: 'Pase 30 Días VIP', days: 30 }
+  { min: 1.5, max: 4.5, name: 'Pase 1 Día (24 Horas)', days: 1 },
+  { min: 5.0, max: 12.0, name: 'Pase 7 Días', days: 7 },
+  { min: 14.0, max: 60.0, name: 'Pase 30 Días VIP', days: 30 }
 ];
 
 function getPlan(amount) {
@@ -37,8 +37,8 @@ export default {
           servicio: 'PuniLive PayPal Webhook Cloudflare',
           planes_activos: [
             '$2.00 -> 1 Día (24h)',
-            '$6.99 -> 7 Días',
-            '$17.99 -> 30 Días VIP'
+            '$8.00 -> 7 Días (40% OFF)',
+            '$24.00 -> 30 Días VIP (60% OFF)'
           ]
         }, null, 2), {
           headers: { 'content-type': 'application/json; charset=utf-8' }

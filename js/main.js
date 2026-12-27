@@ -17,25 +17,25 @@ const PUNITOOLS_CONFIG = {
       name: "Pase 1 Día",
       duration: "24 Horas de Acceso Total",
       price: "$2.00 USD",
-      oldPrice: "$3.99 USD",
-      discount: "⚡ Prueba Rápida 24 Horas",
+      oldPrice: "",
+      discount: "",
       url: "https://www.paypal.com/paypalme/etpunisher/2"
     },
     dias7: {
       name: "Pase 7 Días",
       duration: "7 Días de Acceso Total",
-      price: "$6.99 USD",
-      oldPrice: "$12.99 USD",
-      discount: "⭐ Más Popular · Solo $0.99 / día",
-      url: "https://www.paypal.com/paypalme/etpunisher/6.99"
+      price: "$8.00 USD",
+      oldPrice: "$14.00 USD",
+      discount: "🔥 40% OFF · Ahorra $6.00 USD",
+      url: "https://www.paypal.com/paypalme/etpunisher/8"
     },
     dias30: {
       name: "Pase 30 Días VIP",
       duration: "30 Días de Acceso Total",
-      price: "$17.99 USD",
-      oldPrice: "$34.99 USD",
-      discount: "💎 Mejor Valor · Solo $0.60 / día",
-      url: "https://www.paypal.com/paypalme/etpunisher/17.99"
+      price: "$24.00 USD",
+      oldPrice: "$60.00 USD",
+      discount: "💎 60% OFF · Solo $0.80 / día",
+      url: "https://www.paypal.com/paypalme/etpunisher/24"
     }
   }
 };
@@ -195,10 +195,10 @@ window.openPayPalModal = function (planKey) {
     <div class="paypal-modal-wrapper">
       <!-- Tarjeta Resumen del Plan -->
       <div class="paypal-summary-card">
-        <div class="paypal-summary-badge">${plan.discount}</div>
+        ${plan.discount ? `<div class="paypal-summary-badge">${plan.discount}</div>` : ""}
         <h4 class="paypal-summary-title">${plan.name}</h4>
         <div class="paypal-summary-price">
-          <span class="paypal-price-old">${plan.oldPrice}</span>
+          ${plan.oldPrice ? `<span class="paypal-price-old">${plan.oldPrice}</span>` : ""}
           <span class="paypal-price-current">${plan.price}</span>
         </div>
         <p class="paypal-summary-duration">⚡ ${plan.duration}</p>

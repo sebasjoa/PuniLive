@@ -11,9 +11,9 @@ const GITHUB_API_URL = `https://api.github.com/repos/${GITHUB_REPO}/contents/lic
 
 // Planes oficiales de PuniLive
 const PLANS = [
-  { min: 1.5, max: 4.0, name: 'Pase 1 Día (24 Horas)', days: 1 },
-  { min: 5.5, max: 10.0, name: 'Pase 7 Días', days: 7 },
-  { min: 14.0, max: 35.0, name: 'Pase 30 Días VIP', days: 30 }
+  { min: 1.5, max: 4.5, name: 'Pase 1 Día (24 Horas)', days: 1 },
+  { min: 5.0, max: 12.0, name: 'Pase 7 Días', days: 7 },
+  { min: 14.0, max: 60.0, name: 'Pase 30 Días VIP', days: 30 }
 ];
 
 function getPlan(amount) {
