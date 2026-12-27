@@ -268,12 +268,27 @@ window.addEventListener("click", (e) => {
   }
 });
 
-// Playlist oficial de YouTube — Juegos de PuniLive (reproducción inline en página)
+// Playlist oficial de YouTube — Juegos de PuniLive (ordenados del más nuevo al más viejo)
 const STEAM_GAMES_PLAYLIST = [
   {
-    videoId: "uc-FjIUnIF8",
-    title: "PuniCastillos · Guerra de Países",
-    description: "Defiende tu castillo con regalos de TikTok LIVE y elige tu equipo por chat. Invoca tropas y poderes en tiempo real para dominar la arena."
+    videoId: "pMNLD7eDWuk",
+    title: "Puni Marte",
+    description: "Los países compiten por conquistar Marte. Escribe tu país en el chat y cada regalo lanza un ataque que pinta tu bandera sobre el planeta, desde un cohete explorador hasta el Titán de Marte."
+  },
+  {
+    videoId: "mxwLUTL0r74",
+    title: "PUNI GTA VI · Interactivo",
+    description: "Conecta TikTok Live en tiempo real con nuestra dinámica interactiva de GTA. Autos aleatorios, NPCs, armas, super salto, cambios de ropa y caos total controlado por tu público."
+  },
+  {
+    videoId: "UBP7suk_l78",
+    title: "Puni Barber Shop",
+    description: "Simulador de limpieza 3D en primera persona dentro de una megabarbería. Aspira todo el cabello del piso y mantenlo limpio 10 segundos para ganar mientras héroes y villanos intervienen."
+  },
+  {
+    videoId: "tuO0ekJhrdY",
+    title: "Puni Trituradora",
+    description: "Tritura todos los vehículos del depósito con una máquina gigante de seis ruedas. El chat llena el mapa de autos y aviones o te ayuda con megaimán, Triturazaurus y el Titán."
   },
   {
     videoId: "37LXP7TiuVw",
@@ -281,14 +296,24 @@ const STEAM_GAMES_PLAYLIST = [
     description: "Limpia una villa de dos plantas con tu hidrolavadora y jetpack mientras tu público decide si ayudarte con bomberos y tornados o ensuciarla con volcanes y meteoritos."
   },
   {
-    videoId: "dtEYtGd4Kz8",
-    title: "Monster Caos · Guerra de Países",
-    description: "Carrera de países en Monster Arena. Los comentarios suman y apoyan equipos con acciones simultáneas como nitro, alas, el Coloso y El Devorador."
+    videoId: "0Cmvus6XABQ",
+    title: "PuniRascacielos",
+    description: "Construye un rascacielos de 100 pisos colgado de una góndola. Los héroes del chat levantan pisos con grúas y helicópteros mientras los villanos intentan derribarlo."
   },
   {
-    videoId: "tuO0ekJhrdY",
-    title: "Puni Trituradora",
-    description: "Tritura todos los vehículos del depósito con una máquina gigante de seis ruedas. El chat llena el mapa de autos y aviones o te ayuda con megaimán y el Titán."
+    videoId: "Amsd-imLSWc",
+    title: "Puni Aspiradora",
+    description: "Bahía 3D con tres mapas (tropical, ártico y desierto). Vacía 50 millones de litros para ganar mientras los héroes te ayudan con agujero negro y Zeus y los villanos envían tsunamis y Poseidón."
+  },
+  {
+    videoId: "KcPOm6rKJiY",
+    title: "Puni Market",
+    description: "Empuja una fregadora industrial por un hipermercado 3D y limpia montañas de basura por capas mientras el público manda carritos, camiones de volteo, cuadrillas de limpieza o a la gigante Doña Puni."
+  },
+  {
+    videoId: "jA0zdO93i9w",
+    title: "Puni Béisbol",
+    description: "Poda el césped del Estadio del Caribe en 3D y defiende la cuenta contra el caos del chat para conseguir la victoria."
   },
   {
     videoId: "YcJ8U-fjm6Q",
@@ -296,29 +321,34 @@ const STEAM_GAMES_PLAYLIST = [
     description: "Batalla campal de boxeadores con cabeza de emoji. Tus espectadores comentan un emoji para entrar al ring con seis habilidades y ranking por eliminaciones."
   },
   {
+    videoId: "qmn0SXQS3-U",
+    title: "PuniEmoji Race",
+    description: "Carreras 3D de emojis para TikTok LIVE. Cada espectador compite con su propio emoji, nombre y foto de perfil; gana quien complete más vueltas."
+  },
+  {
+    videoId: "uc-FjIUnIF8",
+    title: "PuniCastillos · Guerra de Países",
+    description: "Defiende tu castillo con regalos de TikTok LIVE y elige tu equipo por chat. Invoca tropas y poderes en tiempo real para dominar la arena."
+  },
+  {
     videoId: "2J8P2gCqE5E",
     title: "PuniMower",
     description: "Conduce una podadora en 3D y defiende el campo limpio. Tu comunidad en directo puede ayudarte a cortar más rápido o volver a sembrar la parcela."
   },
   {
-    videoId: "KcPOm6rKJiY",
-    title: "Puni Market",
-    description: "Conduce un carrito de limpieza en un supermercado 3D. El público puede ayudarte a dejar los pasillos impecables o volver a llenarlos de basura en vivo."
+    videoId: "dtEYtGd4Kz8",
+    title: "Monster Caos · Guerra de Países",
+    description: "Carrera de países en Monster Arena. Los comentarios suman y apoyan equipos con acciones simultáneas como nitro, alas, el Coloso y El Devorador."
   },
   {
-    videoId: "0Cmvus6XABQ",
-    title: "PuniRascacielos",
-    description: "Construye un rascacielos de 100 pisos colgado de una góndola. Los héroes del chat levantan pisos con grúas y helicópteros mientras los villanos intentan derribarlo."
+    videoId: "C8TMwyindSQ",
+    title: "PuniRoadster",
+    description: "Carrera 3D interactiva con física realista, turbo, saltos extremos y desafíos controlados en vivo por los regalos de TikTok Live."
   },
   {
     videoId: "myvtWRbDrDE",
     title: "PuniRide Motocross",
     description: "Motocross 2D con cuatro biomas, física extrema de saltos, nitro, cohete acumulativo, ave fénix y diez acciones interactivas controladas por tu directo."
-  },
-  {
-    videoId: "qmn0SXQS3-U",
-    title: "PuniEmoji Race",
-    description: "Carreras 3D de emojis para TikTok LIVE. Cada espectador compite con su propio emoji, nombre y foto de perfil; gana quien complete más vueltas."
   }
 ];
 
