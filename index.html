@@ -27,6 +27,7 @@
       <nav class="main-nav" id="mainNav">
         <a href="#inicio" class="nav-link">Inicio</a>
         <a href="#juegos" class="nav-link">Juegos en Vivo</a>
+        <a href="#interfaz" class="nav-link">Nueva v3</a>
         <a href="#funciones" class="nav-link">Qué Puedes Hacer</a>
         <a href="#planes" class="nav-link">Planes y Ofertas</a>
         <a href="#faq" class="nav-link">Opiniones &amp; Preguntas</a>
@@ -53,7 +54,7 @@
     <div class="container hero-2col">
       <!-- Columna 1: Propuesta de Valor, Mandato Principal y CTA -->
       <div class="hero-text-col">
-        <span class="badge-tag">Streamer Gaming Suite para TikTok Live</span>
+        <span class="badge-tag">Nuevo PuniLive v3 · Streamer Gaming Suite para TikTok Live</span>
 
         <h1 class="hero-title">
           ¡Enciende tus Live, Diviértete con tu Comunidad y <span>Multiplica tus Interacciones!</span>
@@ -79,13 +80,13 @@
         </div>
 
         <div class="hero-actions">
-          <a href="https://github.com/sebasjoa/PuniLive/releases/download/v2.8.1/PuniLive.exe" class="btn-primary js-download-exe">
+          <a href="https://github.com/sebasjoa/PuniLive/releases/download/v3.0.0/PuniLive.exe" class="btn-primary js-download-exe">
             <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
               <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
               <polyline points="7 10 12 15 17 10"/>
               <line x1="12" y1="15" x2="12" y2="3"/>
             </svg>
-            Descargar PuniLive v2.8.1 (.exe)
+            Descargar PuniLive v3.0.0 (.exe)
           </a>
           <a href="https://discord.gg/WTdwjTfB2F" target="_blank" rel="noopener" class="btn-discord js-discord-link">
             <svg viewBox="0 0 24 24">
@@ -96,19 +97,19 @@
         </div>
 
         <div class="hero-subtext">
-          Última Versión <strong>v2.8.1</strong> · Windows 10 / 11 · Único archivo ejecutable · Sin instalaciones complejas
+          Última Versión <strong>v3.0.0</strong> · Windows 10 / 11 · Descarga gratis y activa tu pase directamente desde la app
         </div>
       </div>
 
-      <!-- Columna 2: Mockup de la Herramienta PuniLive -->
+      <!-- Columna 2: Mockup de la Nueva Interfaz PuniLive v3 -->
       <div class="hero-mockup-col">
         <div class="app-frame">
           <div class="app-frame-inner">
-            <img src="assets/img/punilive-app-dashboard.png" alt="Panel de PuniLive Gaming Suite" />
+            <img src="assets/img/punilive-v3-juegos.jpg" alt="Nueva interfaz de PuniLive v3 — Catálogo de Juegos" />
           </div>
           <div class="floating-badge">
             <span class="pulse-dot"></span>
-            <span><strong>PuniLive Activo</strong> · Conexión directa con TikTok Live</span>
+            <span><strong>Nuevo PuniLive v3</strong> · Interfaz renovada y conexión directa</span>
           </div>
         </div>
       </div>
@@ -200,15 +201,76 @@
   </section>
 
   <!-- ========================================================================
+       2.8. GALERÍA INTERACTIVA DE LA NUEVA INTERFAZ PUNILIVE v3
+       ======================================================================== -->
+  <section class="v3-showcase-section" id="interfaz">
+    <div class="container">
+      <div class="section-header">
+        <span class="badge-tag">Totalmente Rediseñado · Versión 3</span>
+        <h2 class="section-title">Así se Ve el Nuevo PuniLive v3 por Dentro</h2>
+        <p class="section-desc">
+          Estrenamos una nueva fachada moderna, mucho más limpia y rápida. Explora cada pantalla real de la versión 3 antes de descargarla.
+        </p>
+      </div>
+
+      <div class="v3-tabs" id="v3Tabs" role="tablist" aria-label="Pantallas de PuniLive v3">
+        <button type="button" class="v3-tab active" data-v3-idx="0">🎮 Juegos</button>
+        <button type="button" class="v3-tab" data-v3-idx="1">⚡ Acciones</button>
+        <button type="button" class="v3-tab" data-v3-idx="2">🎙️ Voz del Chat</button>
+        <button type="button" class="v3-tab" data-v3-idx="3">🧩 Overlays</button>
+        <button type="button" class="v3-tab" data-v3-idx="4">📊 Estadísticas</button>
+      </div>
+
+      <div class="v3-stage-card">
+        <div class="v3-stage-frame">
+          <img id="v3MainImg" src="assets/img/punilive-v3-juegos.jpg" alt="PuniLive v3 — Catálogo de Juegos" />
+        </div>
+        <div class="v3-stage-caption">
+          <div>
+            <h3 id="v3CaptionTitle">Catálogo de Juegos con Vista Previa</h3>
+            <p id="v3CaptionDesc">Todos tus juegos organizados con favoritos, monedas generadas y vista previa en video al pasar el mouse.</p>
+          </div>
+          <a href="https://github.com/sebasjoa/PuniLive/releases/download/v3.0.0/PuniLive.exe" class="btn-primary js-download-exe" style="white-space:nowrap;">
+            Descargar v3.0.0 Gratis
+          </a>
+        </div>
+      </div>
+
+      <div class="v3-thumbs-grid" id="v3ThumbsGrid">
+        <button type="button" class="v3-thumb active" data-v3-idx="0">
+          <img src="assets/img/punilive-v3-juegos.jpg" alt="Juegos en PuniLive v3" loading="lazy" />
+          <span>Juegos</span>
+        </button>
+        <button type="button" class="v3-thumb" data-v3-idx="1">
+          <img src="assets/img/punilive-v3-acciones.jpg" alt="Acciones y Regalos en PuniLive v3" loading="lazy" />
+          <span>Acciones</span>
+        </button>
+        <button type="button" class="v3-thumb" data-v3-idx="2">
+          <img src="assets/img/punilive-v3-voz.jpg" alt="Voz del chat en PuniLive v3" loading="lazy" />
+          <span>Voz del Chat</span>
+        </button>
+        <button type="button" class="v3-thumb" data-v3-idx="3">
+          <img src="assets/img/punilive-v3-overlays.jpg" alt="Overlays en PuniLive v3" loading="lazy" />
+          <span>Overlays</span>
+        </button>
+        <button type="button" class="v3-thumb" data-v3-idx="4">
+          <img src="assets/img/punilive-v3-estadisticas.jpg" alt="Estadísticas del Streamer en PuniLive v3" loading="lazy" />
+          <span>Estadísticas</span>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================================
        3. QUÉ PUEDES HACER CON LA HERRAMIENTA: 2 COLUMNAS EN WIDESCREEN
        ======================================================================== -->
   <section class="features-section" id="funciones">
     <div class="container features-2col">
-      <!-- Columna Izquierda: Showcase de Voz & TTS con Captura Real -->
+      <!-- Columna Izquierda: Showcase de Voz & TTS con Captura Real v3 -->
       <div class="feature-showcase-visual">
         <span class="badge-tag" style="margin-bottom:12px;">Módulo Exclusivo Incluido</span>
         <div class="showcase-frame">
-          <img src="assets/img/punilive-tts-voices.png" alt="Módulo de Voz y TTS de TikTok en PuniLive" />
+          <img src="assets/img/punilive-v3-voz.jpg" alt="Módulo de Voz y TTS de TikTok en PuniLive v3" />
         </div>
         <div class="showcase-caption">
           <strong>24 Voces Neuronales de TikTok &amp; AI:</strong> Lee automáticamente los comentarios de tu transmisión y activa el <em>Modo Voces Aleatorias</em> para que cada espectador tenga una voz diferente y viral en tu directo.
@@ -271,7 +333,7 @@
   </section>
 
   <!-- ========================================================================
-       5. PLANES CON OFERTAS TENTADORAS ($2.00, $8.00, $24.00 USD)
+       5. PLANES CON OFERTAS TENTADORAS ($2.00, $8.00, $16.99 USD)
        ======================================================================== -->
   <section class="pricing-section" id="planes">
     <div class="container">
@@ -279,8 +341,21 @@
         <span class="badge-tag">Planes de Suscripción</span>
         <h2 class="section-title">Ofertas Tentadoras para tu Canal</h2>
         <p class="section-desc">
-          Elige el pase que mejor se adapte a tu ritmo de transmisión. Pago rápido y directo a través de <strong>PayPal.Me</strong>.
+          Elige el pase que mejor se adapte a tu ritmo de transmisión. Consulta aquí los precios oficiales y activa tu plan directamente desde la app.
         </p>
+      </div>
+
+      <div class="inapp-pay-notice">
+        <div class="inapp-pay-icon">💳</div>
+        <div class="inapp-pay-text">
+          <strong>Nuevo en PuniLive v3: los pagos ahora se hacen dentro del programa</strong>
+          <p>
+            Descarga <strong>PuniLive v3 gratis</strong>, explora los juegos y sus videos de demostración, y cuando estés listo entra a <strong>"Activar licencia / Mi plan"</strong> dentro de la app para pagar con <strong>PayPal o tarjeta</strong>. Tu licencia se activa o renueva automáticamente en segundos sin copiar claves.
+          </p>
+        </div>
+        <a href="https://github.com/sebasjoa/PuniLive/releases/download/v3.0.0/PuniLive.exe" class="btn-primary js-download-exe" style="white-space:nowrap;">
+          Descargar v3.0.0
+        </a>
       </div>
 
       <div class="pricing-grid">
@@ -315,9 +390,9 @@
             </li>
           </ul>
 
-          <button type="button" onclick="openPayPalModal('dia1')" class="btn-secondary" style="width:100%; text-align:center;">
-            Pagar con PayPal ($2.00)
-          </button>
+          <a href="https://github.com/sebasjoa/PuniLive/releases/download/v3.0.0/PuniLive.exe" class="btn-secondary js-download-exe" style="width:100%; text-align:center; justify-content:center;">
+            Descargar PuniLive v3 para Activar
+          </a>
         </div>
 
         <!-- PLAN 2: 7 DÍAS — $8.00 USD (40% OFF · MÁS POPULAR) -->
@@ -357,12 +432,12 @@
             </li>
           </ul>
 
-          <button type="button" onclick="openPayPalModal('dias7')" class="btn-primary" style="width:100%; text-align:center;">
-            Pagar con PayPal ($8.00)
-          </button>
+          <a href="https://github.com/sebasjoa/PuniLive/releases/download/v3.0.0/PuniLive.exe" class="btn-primary js-download-exe" style="width:100%; text-align:center; justify-content:center;">
+            Descargar PuniLive v3 para Activar
+          </a>
         </div>
 
-        <!-- PLAN 3: 30 DÍAS VIP — $24.00 USD (60% OFF · MEJOR VALOR) -->
+        <!-- PLAN 3: 30 DÍAS VIP — $16.99 USD (72% OFF · MEJOR VALOR) -->
         <div class="pricing-card">
           <div class="plan-header">
             <h3 class="plan-name">Pase 30 Días VIP</h3>
@@ -371,11 +446,11 @@
 
           <div class="plan-price-wrap">
             <span class="old-price">$60.00</span>
-            <span class="plan-price">$24.00</span>
+            <span class="plan-price">$16.99</span>
             <span class="plan-currency">USD</span>
           </div>
 
-          <span class="offer-pill">💎 60% OFF · Solo $0.80 USD / día</span>
+          <span class="offer-pill">💎 72% OFF · Solo $0.57 USD / día</span>
 
           <ul class="plan-features">
             <li class="plan-feature-item">
@@ -396,9 +471,9 @@
             </li>
           </ul>
 
-          <button type="button" onclick="openPayPalModal('dias30')" class="btn-secondary" style="width:100%; text-align:center;">
-            Pagar con PayPal ($24.00)
-          </button>
+          <a href="https://github.com/sebasjoa/PuniLive/releases/download/v3.0.0/PuniLive.exe" class="btn-secondary js-download-exe" style="width:100%; text-align:center; justify-content:center;">
+            Descargar PuniLive v3 para Activar
+          </a>
         </div>
       </div>
     </div>
@@ -517,7 +592,7 @@
               <span class="faq-icon">+</span>
             </button>
             <div class="faq-answer">
-              Pagas de forma rápida y segura a través de <strong>PayPal.Me</strong> (<strong>1 día por $2.00</strong>, <strong>7 días por $8.00</strong> o <strong>30 días por $24.00</strong>) y luego entras a nuestro <a href="https://discord.gg/WTdwjTfB2F" target="_blank" rel="noopener" style="color:#ff5722; text-decoration:underline;">Servidor de Discord</a> para recibir tu clave de activación inmediata.
+              Descargas <strong>PuniLive v3</strong> gratis, abres la app y puedes explorar toda la plataforma. Cuando estés listo, activas tu pase (<strong>1 día por $2.00</strong>, <strong>7 días por $8.00</strong> o <strong>30 días por $16.99</strong>) <strong>directamente dentro del programa</strong> en la opción <em>"Activar licencia / Mi plan"</em> con PayPal o tarjeta — tu acceso se activa solo en segundos sin copiar claves. Si necesitas ayuda, entra a nuestro <a href="https://discord.gg/WTdwjTfB2F" target="_blank" rel="noopener" style="color:#ff5722; text-decoration:underline;">Servidor de Discord</a>.
             </div>
           </div>
         </div>
@@ -545,11 +620,11 @@
         <div class="footer-col">
           <h4>Planes y Descarga</h4>
           <div class="footer-links">
-            <a href="https://github.com/sebasjoa/PuniLive/releases/download/v2.8.1/PuniLive.exe" class="js-download-exe">Descargar PuniLive v2.8.1 (.exe)</a>
+            <a href="https://github.com/sebasjoa/PuniLive/releases/download/v3.0.0/PuniLive.exe" class="js-download-exe">Descargar PuniLive v3.0.0 (.exe)</a>
             <a href="https://discord.gg/WTdwjTfB2F" target="_blank" rel="noopener" class="js-discord-link">Accede a nuestro Servidor de Discord</a>
-            <a href="javascript:void(0)" onclick="openPayPalModal('dia1')">Pase 1 Día — $2.00 USD</a>
-            <a href="javascript:void(0)" onclick="openPayPalModal('dias7')">Pase 7 Días — $8.00 USD</a>
-            <a href="javascript:void(0)" onclick="openPayPalModal('dias30')">Pase 30 Días VIP — $24.00 USD</a>
+            <a href="#planes">Pase 1 Día — $2.00 USD (en la App)</a>
+            <a href="#planes">Pase 7 Días — $8.00 USD (en la App)</a>
+            <a href="#planes">Pase 30 Días VIP — $16.99 USD (en la App)</a>
           </div>
         </div>
 
@@ -558,6 +633,7 @@
           <div class="footer-links">
             <a href="https://discord.gg/WTdwjTfB2F" target="_blank" rel="noopener" class="js-discord-link">Servidor Oficial de Discord</a>
             <a href="#juegos">Juegos en Vivo</a>
+            <a href="#interfaz">Nueva Interfaz v3</a>
             <a href="#funciones">Qué Puedes Hacer</a>
             <a href="#planes">Planes y Ofertas</a>
             <a href="#faq">Preguntas Frecuentes</a>
@@ -568,13 +644,13 @@
 
       <div class="footer-bottom">
         <span>© 2026 PuniLive Studio · Todos los derechos reservados</span>
-        <span>Pagos Seguros vía PayPal.Me · Comunidad en Discord · Windows 10 &amp; 11</span>
+        <span>Activación automática dentro de la App · PayPal y Tarjeta · Windows 10 &amp; 11</span>
       </div>
     </div>
   </footer>
 
   <!-- ========================================================================
-       MODALES (PODERES Y PAYPAL)
+       MODAL DE PODERES DE JUEGO
        ======================================================================== -->
   <div class="modal-backdrop" id="gameModal" role="dialog" aria-modal="true">
     <div class="modal-content">
@@ -583,16 +659,6 @@
         <button type="button" class="modal-close" onclick="closeModal('gameModal')">✕</button>
       </div>
       <div class="modal-body" id="gameModalBody"></div>
-    </div>
-  </div>
-
-  <div class="modal-backdrop" id="payPalModal" role="dialog" aria-modal="true">
-    <div class="modal-content">
-      <div class="modal-head">
-        <h3 id="payPalModalTitle">Activar Plan con PayPal</h3>
-        <button type="button" class="modal-close" onclick="closeModal('payPalModal')">✕</button>
-      </div>
-      <div class="modal-body" id="payPalModalBody"></div>
     </div>
   </div>
 

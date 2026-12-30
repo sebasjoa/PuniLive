@@ -1,44 +1,43 @@
 /**
- * PuniTools / PuniLive — JavaScript Principal
- * Gestión de los 3 planes (1 día, 7 días, 30 días) con paypal.me/etpunisher,
- * Discord oficial, catálogo de juegos y modales interactivos.
+ * PuniLive v3 — JavaScript Principal
+ * Descarga oficial v3.0.0, Discord, galería de interfaz v3 y carrusel de juegos.
  */
 
 const PUNITOOLS_CONFIG = {
-  // Enlace oficial de descarga directa para PuniLive v2.8.1
-  executableDownloadUrl: "https://github.com/sebasjoa/PuniLive/releases/download/v2.8.1/PuniLive.exe",
+  // Enlace oficial de descarga directa para PuniLive v3.0.0
+  executableDownloadUrl: "https://github.com/sebasjoa/PuniLive/releases/download/v3.0.0/PuniLive.exe",
 
   // Servidor oficial de Discord
-  discordUrl: "https://discord.gg/WTdwjTfB2F",
-
-  // 3 Planes oficiales con paypal.me/etpunisher
-  plans: {
-    dia1: {
-      name: "Pase 1 Día",
-      duration: "24 Horas de Acceso Total",
-      price: "$2.00 USD",
-      oldPrice: "",
-      discount: "",
-      url: "https://www.paypal.com/paypalme/etpunisher/2"
-    },
-    dias7: {
-      name: "Pase 7 Días",
-      duration: "7 Días de Acceso Total",
-      price: "$8.00 USD",
-      oldPrice: "$14.00 USD",
-      discount: "🔥 40% OFF · Ahorra $6.00 USD",
-      url: "https://www.paypal.com/paypalme/etpunisher/8"
-    },
-    dias30: {
-      name: "Pase 30 Días VIP",
-      duration: "30 Días de Acceso Total",
-      price: "$24.00 USD",
-      oldPrice: "$60.00 USD",
-      discount: "💎 60% OFF · Solo $0.80 / día",
-      url: "https://www.paypal.com/paypalme/etpunisher/24"
-    }
-  }
+  discordUrl: "https://discord.gg/WTdwjTfB2F"
 };
+
+const V3_GALLERY_SLIDES = [
+  {
+    src: "assets/img/punilive-v3-juegos.jpg",
+    title: "Catálogo de Juegos con Vista Previa",
+    desc: "Todos tus juegos organizados con favoritos, monedas generadas y vista previa en video al pasar el mouse."
+  },
+  {
+    src: "assets/img/punilive-v3-acciones.jpg",
+    title: "Acciones y Eventos — Héroes y Villanos",
+    desc: "Configura qué regalo, like o comentario activa cada acción con plantillas guardadas automáticamente y catálogo visual de regalos."
+  },
+  {
+    src: "assets/img/punilive-v3-voz.jpg",
+    title: "Voz del Chat con 24 Voces Neuronales",
+    desc: "Lee comentarios en vivo con voces virales, modo de voz distinta por espectador, efectos y acceso por regalo para controlar tu chat."
+  },
+  {
+    src: "assets/img/punilive-v3-overlays.jpg",
+    title: "Overlays en Vivo con Vista Previa 9:16",
+    desc: "Arrastra y organiza tu contador de Wins con atajos de teclado, alertas animadas, top donadores y meta de likes en tiempo real."
+  },
+  {
+    src: "assets/img/punilive-v3-estadisticas.jpg",
+    title: "Estadísticas Completas del Streamer",
+    desc: "Consulta tus monedas, estimado en dólares, tu mejor hora, tus juegos más rentables y tus top donadores filtrados por día, semana o mes."
+  }
+];
 
 // Base de datos de juegos oficiales
 const GAMES_DATABASE = {
@@ -118,6 +117,9 @@ document.addEventListener("DOMContentLoaded", () => {
   // Inicializar Carrusel Estilo Steam con Videos YouTube Inline
   initSteamCarousel();
 
+  // Inicializar Galería Interactiva de la Nueva Interfaz PuniLive v3
+  initV3Gallery();
+
   // Acordeón de FAQ
   document.querySelectorAll(".faq-question").forEach((btn) => {
     btn.addEventListener("click", () => {
@@ -168,7 +170,7 @@ window.openGameModal = function (gameKey) {
     </p>
     <div style="margin-top:20px; display:flex; gap:12px; flex-wrap:wrap;">
       <a href="${PUNITOOLS_CONFIG.executableDownloadUrl}" download class="btn-primary js-download-exe" style="flex:1;">
-        Descargar PuniLive v2.8.1 (.exe)
+        Descargar PuniLive v3.0.0 (.exe)
       </a>
       <button type="button" class="btn-secondary" onclick="closeModal('gameModal')">
         Cerrar
@@ -179,83 +181,43 @@ window.openGameModal = function (gameKey) {
   modal.classList.add("active");
 };
 
-// Modal de Pago con PayPal - Explicativo con instrucciones claras de entrega
-window.openPayPalModal = function (planKey) {
-  const modal = document.getElementById("payPalModal");
-  const titleEl = document.getElementById("payPalModalTitle");
-  const bodyEl = document.getElementById("payPalModalBody");
-  if (!modal || !titleEl || !bodyEl) return;
+function initV3Gallery() {
+  const mainImg = document.getElementById("v3MainImg");
+  const titleEl = document.getElementById("v3CaptionTitle");
+  const descEl = document.getElementById("v3CaptionDesc");
+  const tabs = document.querySelectorAll("#v3Tabs .v3-tab");
+  const thumbs = document.querySelectorAll("#v3ThumbsGrid .v3-thumb");
+  if (!mainImg || !titleEl || !descEl || !tabs.length) return;
 
-  const plan = PUNITOOLS_CONFIG.plans[planKey];
-  if (!plan) return;
+  function selectSlide(idx) {
+    const slide = V3_GALLERY_SLIDES[idx];
+    if (!slide) return;
+    mainImg.style.opacity = "0.25";
+    setTimeout(() => {
+      mainImg.src = slide.src;
+      mainImg.alt = `PuniLive v3 — ${slide.title}`;
+      titleEl.textContent = slide.title;
+      descEl.textContent = slide.desc;
+      mainImg.style.opacity = "1";
+    }, 110);
+    tabs.forEach((btn, i) => btn.classList.toggle("active", i === idx));
+    thumbs.forEach((btn, i) => btn.classList.toggle("active", i === idx));
+  }
 
-  titleEl.innerHTML = `<span style="color:var(--accent-red); font-size:18px;">🛒</span> Finalizar Compra: ${plan.name}`;
-  
-  bodyEl.innerHTML = `
-    <div class="paypal-modal-wrapper">
-      <!-- Tarjeta Resumen del Plan -->
-      <div class="paypal-summary-card">
-        ${plan.discount ? `<div class="paypal-summary-badge">${plan.discount}</div>` : ""}
-        <h4 class="paypal-summary-title">${plan.name}</h4>
-        <div class="paypal-summary-price">
-          ${plan.oldPrice ? `<span class="paypal-price-old">${plan.oldPrice}</span>` : ""}
-          <span class="paypal-price-current">${plan.price}</span>
-        </div>
-        <p class="paypal-summary-duration">⚡ ${plan.duration}</p>
-      </div>
+  tabs.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const idx = parseInt(btn.getAttribute("data-v3-idx"), 10);
+      if (!isNaN(idx)) selectSlide(idx);
+    });
+  });
 
-      <!-- Pasos Explicativos de Activación -->
-      <div class="paypal-steps-card">
-        <h5 class="paypal-steps-header">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
-          ¿Cómo funciona el proceso de entrega de tu licencia?
-        </h5>
-
-        <div class="paypal-step-row">
-          <div class="paypal-step-badge">1</div>
-          <div class="paypal-step-text">
-            <strong>Pago Seguro vía PayPal</strong>
-            <p>Al pulsar el botón inferior serás redirigido a la pasarela oficial de <strong>PayPal.Me</strong> para completar tu pago de <strong>${plan.price}</strong>.</p>
-          </div>
-        </div>
-
-        <div class="paypal-step-row highlight">
-          <div class="paypal-step-badge">2</div>
-          <div class="paypal-step-text">
-            <strong>Envío de tu Clave al Correo de tu PayPal</strong>
-            <p>Tu código de licencia de activación será enviado directamente a la <strong>dirección de correo asociada a la cuenta de PayPal</strong> con la que realices el pago. <em>(Revisa también tu bandeja de Spam o correo no deseado)</em>.</p>
-          </div>
-        </div>
-
-        <div class="paypal-step-row">
-          <div class="paypal-step-badge">3</div>
-          <div class="paypal-step-text">
-            <strong>¿Entrega Inmediata o Soporte 24/7?</strong>
-            <p>Si deseas acelerar la activación al instante o tienes cualquier duda, únete a nuestro <strong>Discord Oficial</strong> y envía tu comprobante.</p>
-          </div>
-        </div>
-      </div>
-
-      <!-- Acciones de Navegación -->
-      <div class="paypal-modal-actions">
-        <a href="${plan.url}" target="_blank" rel="noopener" class="btn-primary btn-paypal-direct">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M20.067 8.478c.492.88.556 2.014.3 3.327-.74 3.806-3.27 5.76-7.53 5.76h-2.1c-.42 0-.77.31-.84.72l-.76 4.81-.22 1.39c-.04.26-.26.45-.52.45H4.29c-.31 0-.55-.28-.5-.59l2.76-17.5c.05-.31.32-.54.64-.54h6.81c2.4 0 4.2.51 5.37 1.54.34.29.62.64.7 1.04z"/></svg>
-          <span>Continuar a PayPal para Pagar (${plan.price})</span>
-        </a>
-
-        <a href="${PUNITOOLS_CONFIG.discordUrl}" target="_blank" rel="noopener" class="btn-discord" style="width:100%; text-align:center; justify-content:center;">
-          Accede a nuestro Servidor de Discord
-        </a>
-
-        <button type="button" class="btn-modal-cancel" onclick="closeModal('payPalModal')">
-          ← Volver a los planes
-        </button>
-      </div>
-    </div>
-  `;
-
-  modal.classList.add("active");
-};
+  thumbs.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const idx = parseInt(btn.getAttribute("data-v3-idx"), 10);
+      if (!isNaN(idx)) selectSlide(idx);
+    });
+  });
+}
 
 window.closeModal = function (modalId) {
   const modal = document.getElementById(modalId);
